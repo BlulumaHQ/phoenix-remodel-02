@@ -3,6 +3,10 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { AREAS, SERVICES, SITE } from "@/lib/site";
 import heroImg from "@/assets/hero-commercial.jpg";
 import teamImg from "@/assets/about-team.jpg";
+import newBuildImg from "@/assets/services-newconstruction.jpg";
+import landscapeImg from "@/assets/services-landscape.jpg";
+import type { ReactNode } from "react";
+import { HeroStage, type HeroSlide } from "@/components/hero-stage";
 
 const STATS = [
   { value: "40+", label: "Years construction experience" },
@@ -18,6 +22,116 @@ const WHY = [
   "Creative quality designs, plans, permits and material selections all under one roof",
 ];
 
+// Hero工廠 H10 Editorial Cover — magazine-cover layout: issue strip, huge condensed cover line, cover captions.
+// Sticky header = amber bar + 80px nav (~116px desktop, ~136px when the bar wraps on mobile).
+const HERO_H =
+  "h-[max(480px,min(580px,calc(100svh-256px)))] md:h-[min(72svh,660px)] lg:h-[max(520px,min(80svh,750px,calc(100svh-226px)))]";
+
+function IssueStrip({ no, section }: { no: string; section: string }) {
+  return (
+    <div data-hero-in className="flex items-center justify-between gap-4 border-b border-bone/25 pb-3 font-display text-xs font-bold uppercase tracking-[0.22em] text-bone/80 md:text-sm">
+      <span><span className="text-amber">No. {no}</span> · {section}</span>
+      <span className="hidden sm:inline">Phoenix Metro · Arizona</span>
+      <span className="hidden lg:inline">KB2 licensed · up to $6M</span>
+    </div>
+  );
+}
+
+function Cover({
+  no, section, kicker, title, main = false, caption, cta, aside,
+}: {
+  no: string; section: string; kicker: string; title: ReactNode; main?: boolean;
+  caption: string; cta: { label: string; to: string }; aside?: ReactNode;
+}) {
+  const H = main ? "h1" : "h2";
+  return (
+    <div className="wrap flex h-full flex-col pb-16 pt-6 md:pt-8">
+      <IssueStrip no={no} section={section} />
+      <div className="flex flex-1 flex-col justify-end gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <div className="flex flex-col gap-4 md:gap-5">
+          <span data-hero-in className="kicker !text-base md:!text-lg">{kicker}</span>
+          <H data-hero-title className="display text-[clamp(54px,10.5vw,168px)] !leading-[0.84] tracking-[-0.01em] text-bone">{title}</H>
+          <div data-hero-in className="flex flex-wrap gap-3 pt-2">
+            <Link to={cta.to} className="btn-amber">{cta.label}</Link>
+            <a href={SITE.phoneHref} className="btn-ghost max-sm:hidden">{SITE.phone}</a>
+          </div>
+        </div>
+        <div data-hero-in className="hidden max-w-[300px] shrink-0 flex-col gap-4 border-l-4 border-amber pl-5 lg:flex">
+          {aside}
+          <p className="text-[15px] leading-snug text-[#D6D1C7]">{caption}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const CoverLine = ({ n, label }: { n: string; label: string }) => (
+  <div className="flex items-baseline gap-3">
+    <span className="font-display text-[44px] font-extrabold leading-none text-amber">{n}</span>
+    <span className="font-display text-sm font-bold uppercase tracking-[0.14em] text-bone/85">{label}</span>
+  </div>
+);
+
+const SLIDES: HeroSlide[] = [
+  {
+    kind: "designed", canvas: "none", reveal: "fade", textFx: "chars",
+    content: (
+      <Cover
+        main no="40" section="The Commercial Construction Issue" kicker="Arizona’s Commercial Contractors"
+        title={<>Built right.<br /><span className="outline-amber">Built on time.</span></>}
+        caption="Commercial remodeling, office build-outs and new construction across the Phoenix Metro. Fully bonded, licensed and insured."
+        aside={<><CoverLine n="40+" label="Years building" /><CoverLine n="KB2" label="Up to $6M projects" /></>}
+        cta={{ label: "Get a Free Estimate", to: "/contact" }}
+      />
+    ),
+  },
+  {
+    kind: "photo", src: heroImg, alt: "Crew on an office build-out in Phoenix with desert views", reveal: "zoom", textFx: "words",
+    content: (
+      <Cover
+        no="41" section="Feature · Commercial Remodels" kicker="Tenant improvements · design build"
+        title={<>The build-out<br /><span className="text-amber">issue.</span></>}
+        caption="On the cover: an office build-out in progress. Flooring, plumbing, electrical and finishes under one general contractor."
+        cta={{ label: "Commercial Remodels", to: "/commercial-remodel" }}
+      />
+    ),
+  },
+  {
+    kind: "photo", src: newBuildImg, alt: "Steel frame of a new commercial building going up in Phoenix", reveal: "slices", textFx: "lines",
+    content: (
+      <Cover
+        no="42" section="Feature · New Construction" kicker="From steel frame to keys"
+        title={<>Ground<br /><span className="outline-amber">up.</span></>}
+        caption="Ground-up commercial buildings, custom homes and complete build-outs, with plans, permits and materials handled in-house."
+        cta={{ label: "New Construction", to: "/new-construction" }}
+      />
+    ),
+  },
+  {
+    kind: "photo", src: landscapeImg, alt: "Desert landscaping lit at dusk outside a commercial plaza", reveal: "shutters", textFx: "blur",
+    content: (
+      <Cover
+        no="43" section="Feature · Landscape Design" kicker="Desert-native planting · hardscape"
+        title={<>Desert<br /><span className="text-amber">modern.</span></>}
+        caption="Desert-native planting and modern hardscaping for commercial and residential properties, finished to match the build."
+        cta={{ label: "Landscape Design", to: "/commercial-and-residential-landscaping" }}
+      />
+    ),
+  },
+];
+
+function HeroSlider() {
+  return (
+    <HeroStage
+      slides={SLIDES}
+      className={`bg-coal ${HERO_H}`}
+      overlay="linear-gradient(0deg, rgba(18,18,18,.92) 0%, rgba(18,18,18,.45) 45%, rgba(18,18,18,.55) 100%), linear-gradient(90deg, rgba(18,18,18,.6), rgba(18,18,18,0) 70%)"
+      designedBg="linear-gradient(90deg, rgba(46,46,46,.55) 1px, transparent 1px) 0 0 / 80px 80px, linear-gradient(0deg, rgba(46,46,46,.55) 1px, transparent 1px) 0 0 / 80px 80px, radial-gradient(90% 90% at 85% 15%, #2a2418 0%, #1C1C1C 45%, #121212 100%)"
+      accent="#F2A900"
+    />
+  );
+}
+
 export default function HomePage() {
   useScrollReveal();
   const [feature, second, ...rest] = SERVICES;
@@ -25,23 +139,7 @@ export default function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative flex min-h-[760px] items-end overflow-hidden">
-        <img src={heroImg} alt="Commercial build-out in Phoenix" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-coal via-coal/75 to-coal/10" />
-        <div className="wrap relative flex w-full flex-col gap-7 pb-24 pt-28">
-          <span className="kicker">Arizona’s Commercial Contractors</span>
-          <h1 className="display max-w-[900px] text-[64px] sm:text-[96px] lg:text-[140px]">
-            Built right.<br /><span className="text-amber">Built on time.</span>
-          </h1>
-          <p className="max-w-[560px] text-lg leading-relaxed text-[#D6D1C7] md:text-xl">
-            Commercial remodeling, office build-outs and new construction across the Phoenix Metro. 40+ years of experience — fully bonded, licensed and insured.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/contact" className="btn-amber">Get a Free Estimate</Link>
-            <a href={SITE.phoneHref} className="btn-ghost">{SITE.phone}</a>
-          </div>
-        </div>
-      </section>
+      <HeroSlider />
 
       {/* STATS */}
       <section className="border-t-4 border-amber bg-steel">
