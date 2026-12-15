@@ -23,9 +23,10 @@ const WHY = [
 ];
 
 // Hero工廠 H10 Editorial Cover — magazine-cover layout: issue strip, huge condensed cover line, cover captions.
-// Sticky header = amber bar + 80px nav (~116px desktop, ~136px when the bar wraps on mobile).
+// Sticky header = amber bar + 80px nav (117px measured on tablet/desktop, 145px on phones where the bar wraps).
+// phone: max(440,min(560,100svh-145-120)) · tablet portrait: min(70svh,640) · laptop/desktop: min(80svh,750,100svh-117-64), never <460.
 const HERO_H =
-  "h-[max(480px,min(580px,calc(100svh-256px)))] md:h-[min(72svh,660px)] lg:h-[max(520px,min(80svh,750px,calc(100svh-226px)))]";
+  "h-[max(440px,min(560px,calc(100svh-265px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-181px)))]";
 
 function IssueStrip({ no, section }: { no: string; section: string }) {
   return (
