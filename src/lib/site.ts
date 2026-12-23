@@ -1,26 +1,38 @@
-import commercialImg from "@/assets/services-commercial.jpg";
-import landscapeImg from "@/assets/services-landscape.jpg";
-import paintingImg from "@/assets/services-painting.jpg";
-import newConstructionImg from "@/assets/services-newconstruction.jpg";
-import fencingImg from "@/assets/services-fencing.jpg";
-import insulationImg from "@/assets/services-insulation.jpg";
+// ── 每個新站只改這個檔 ───────────────────────────────────────────
+// SITE_URL drives canonical, OG URLs and the sitemap. Preview stage uses
+// https://<slug>.designpreview.dev; switch to the client domain at Pre-launch.
+export const SITE_URL = "https://phoenix-remodel-02.designpreview.dev";
+export const SITE_SLUG = "phoenix-remodel-02"; // = repo name = Worker name
+export const SITE_NAME = "Phoenix Remodel";
+export const SITE_LANG = "en";
+export const HOME_DESCRIPTION =
+  "Phoenix Remodel is a locally owned commercial general contractor in Phoenix, AZ: commercial remodels, tenant improvements, new construction, landscaping, painting, fencing and insulation. 40+ years, bonded, licensed and insured, KB2 licensed up to $6M.";
+export const OG_IMAGE = "/images/og-image.jpg"; // 1200×630, homepage only
 
-export const SITE = {
-  name: "Phoenix Remodel",
-  phone: "(602) 975-2870",
-  phoneHref: "tel:6029752870",
-  email: "sales@phoenixremodel.net",
-  street: "11811 N Tatum Blvd, Suite 3031",
-  city: "Phoenix, AZ 85028",
+// ── Preview mode（寄給潛在客戶看的 preview）───────────────────────────
+// true  = 低解析圖（images-src → 1200px）、到期自動下架、右鍵/拖曳存圖關閉、
+//         footer 版權聲明、全站 noindex。
+// false = 正式上線：以上全部拿掉，圖片改出高解析。上線時一定要改成 false。
+export const PREVIEW_MODE = true;
+// 到期日（溫哥華時間，這天結束後下架）。第一次部署時設成「今天 + 14 天」。
+// 被拒絕、要提早下架：改成今天以前的日期再部署。
+export const PREVIEW_EXPIRES = "2027-01-06";
+
+// Which of Sony's companies built this site → footer credit.
+export type BrandKey = "bluluma" | "sonykun" | "swiftlift" | "swiftsite" | "shinya" | "none";
+export const BUILT_BY: BrandKey = "bluluma";
+
+export const BRANDS: Record<Exclude<BrandKey, "none">, { name: string; url: string }> = {
+  bluluma: { name: "Bluluma Design", url: "https://bluluma.com" },
+  sonykun: { name: "Sonykun Design", url: "https://sonykundesign.com" },
+  swiftlift: { name: "SwiftLift", url: "https://swiftlift.app" },
+  swiftsite: { name: "SwiftSite", url: "https://swiftsite.ca" },
+  shinya: { name: "Shinya AI & Digital Solutions", url: "https://shinya.ai" },
 };
 
-export const SERVICES = [
-  { title: "Commercial Remodels", short: "Office remodeling, tenant improvements, design builds and complete commercial renovations.", img: commercialImg, path: "/commercial-remodel" },
-  { title: "New Construction", short: "Ground-up commercial buildings, custom homes and complete build-outs.", img: newConstructionImg, path: "/new-construction" },
-  { title: "Landscape Design", short: "Desert-native planting and modern hardscaping, commercial and residential.", img: landscapeImg, path: "/commercial-and-residential-landscaping" },
-  { title: "Painting", short: "Interior and exterior commercial painting with premium materials.", img: paintingImg, path: "/painting" },
-  { title: "Fencing", short: "Iron, steel, aluminum, chain link, block walls and lifetime vinyl.", img: fencingImg, path: "/commercial-fencing" },
-  { title: "Insulation", short: "Spray foam with top energy-efficiency ratings and fire resistance.", img: insulationImg, path: "/insulation" },
-];
+// Contact form: where enquiries go once the client's Resend is connected.
+export const FORM_TO = "sales@phoenixremodel.net"; // from the old preview; mail goes out only once the client's own Resend key is set
+export const FORM_FROM = "Website <hello@send.example.com>"; // client's verified Resend domain
 
-export const AREAS = ["Phoenix", "Scottsdale", "Tempe", "Glendale", "Peoria", "Avondale", "Surprise", "Paradise Valley", "Mesa", "Chandler", "Gilbert", "Anthem", "Cave Creek", "Fountain Hills", "Tucson", "Flagstaff", "Buckeye", "Goodyear"];
+// Pages that exist today (used by the sitemap). Menu links to future pages are placeholders.
+export const NAV = [{ href: "/", label: "Home" }] as const;

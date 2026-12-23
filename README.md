@@ -1,3 +1,5 @@
-# Welcome to your Lovable project
+# Phoenix Remodel — concept B
 
-TODO: Document your project here
+Homepage design concept for Phoenix Remodel (commercial general contractor, Phoenix, AZ).
+
+Designed and built by Bluluma Design.
