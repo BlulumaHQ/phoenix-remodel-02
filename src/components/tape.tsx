@@ -97,13 +97,13 @@ export function Tape() {
 
   return (
     <div ref={host} className="tp relative h-full w-full select-none" onClick={() => setLocked((v) => !v)} aria-hidden="true">
-      <div className="absolute inset-x-0 bottom-[16%] flex items-center">
+      <div className="absolute inset-x-0 bottom-[30px] flex items-center">
         <div ref={caseEl} className="tp-case relative z-10 shrink-0 origin-bottom-right">
           <Mark className="tp-sticker absolute left-1/2 top-1/2 w-[46%] -translate-x-1/2 -translate-y-1/2" />
           <span className={`tp-lock absolute right-[14%] top-[-9px] ${locked ? "is-on" : ""}`} />
           <span className="tp-clip absolute -left-[9px] top-[24%] h-[52%] w-[12px]" />
         </div>
-        <div className="relative -ml-[6px] mt-[22%] h-[clamp(38px,4.4vw,50px)] flex-1 md:mt-[4%]">
+        <div className="relative -ml-[6px] mt-[28%] h-[clamp(36px,4.2vw,48px)] flex-1 md:mt-[3%]">
           <div ref={blade} className="tp-blade absolute left-0 top-0 h-full" style={{ width: 0 }}>
             <div className="absolute inset-0 overflow-hidden">
               <div className="tp-ticks absolute inset-y-0 left-0 w-[2800px]" style={{ backgroundSize: `${ft / 12}px 26%, ${ft / 2}px 42%, ${ft}px 60%` }} />
@@ -112,10 +112,10 @@ export function Tape() {
               ))}
             </div>
             {FLAGS.map((f, fi) => (
-              <span key={f.ft} data-ft={f.ft} className={`tp-flag absolute bottom-full ${fi % 2 ? "tp-flag-hi" : ""} ${fi >= 2 ? "tp-flag-r" : ""}`} style={{ left: f.ft * ft - 2 }}>
+              <span key={f.ft} data-ft={f.ft} className={`tp-flag absolute bottom-full ${fi % 2 ? "tp-flag-hi" : ""} ${fi >= 1 ? "tp-flag-rm" : ""}`} style={{ left: f.ft * ft - 2 }}>
                 <span className="tp-flag-card block">
                   <b className="block font-display text-[clamp(26px,2.6vw,38px)] leading-none">{f.big}</b>
-                  <span className="mt-1 block whitespace-nowrap font-mono text-[11px] uppercase tracking-[.08em]">{f.small}</span>
+                  <span className="tp-small mt-1 block whitespace-nowrap font-mono text-[11px] uppercase tracking-[.08em]">{f.small}</span>
                 </span>
               </span>
             ))}

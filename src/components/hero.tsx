@@ -76,7 +76,7 @@ function Title({ lines, fx, main, light }: { lines: string[]; fx: Fx; main: bool
   const Tag = main ? "h1" : "h2";
   let n = 0;
   return (
-    <Tag className={`hx hx-${fx} ${main ? "text-[clamp(50px,7vw,108px)]" : "text-[clamp(44px,5.6vw,88px)]"} leading-[0.95]`}>
+    <Tag className={`hx hx-${fx} ${main ? "text-[clamp(46px,min(7vw,10.5svh),108px)]" : "text-[clamp(44px,5.6vw,88px)]"} leading-[0.95]`}>
       {lines.map((l, li) => (
         <span key={li} className={`block ${li === lines.length - 1 ? (light ? "text-orange" : "text-orange-d") : ""} ${fx !== "tick" ? "overflow-hidden pb-[.08em]" : ""}`}>
           {fx === "drop" ? (
@@ -132,22 +132,19 @@ export function Hero() {
                   <img src={s.img} alt={s.alt} className="rv-img absolute inset-0 h-full w-full object-cover" style={{ objectPosition: s.pos }} loading={i === 1 ? "eager" : "lazy"} />
                 )}
                 {s.reveal === "pull" && <span className="rv-blade absolute inset-y-0 w-[34px]" aria-hidden="true" />}
-                <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(30,31,31,.94)_0%,rgba(30,31,31,.78)_40%,rgba(30,31,31,.1)_78%)] md:bg-[linear-gradient(20deg,rgba(30,31,31,.94)_0%,rgba(30,31,31,.72)_38%,rgba(30,31,31,0)_70%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(30,31,31,.95)_0%,rgba(30,31,31,.86)_56%,rgba(30,31,31,.35)_86%)] md:bg-[linear-gradient(20deg,rgba(30,31,31,.94)_0%,rgba(30,31,31,.72)_38%,rgba(30,31,31,0)_70%)]" />
               </div>
-            ) : (
-              <div className="absolute inset-x-0 bottom-[64px] h-[45%] md:bottom-[70px] md:h-[46%]">
-                <div className="wrap h-full">{(on || i === 0) && <Tape />}</div>
-              </div>
-            )}
-            <div className={`wrap relative flex h-full flex-col ${photo ? "justify-end pb-[92px] md:pb-[100px]" : "justify-start pt-[34px] md:pt-[52px] lg:pt-[60px]"}`}>
-              <div className={photo ? "max-w-[680px] text-paper" : "max-w-[900px]"}>
+            ) : null}
+            <div className={`wrap relative flex h-full flex-col ${photo ? "justify-end pb-[92px] md:pb-[100px]" : "justify-start pt-[30px] md:pt-[44px] lg:pt-[min(56px,5svh)]"}`}>
+              <div className={photo ? "max-w-[680px] text-paper" : "max-w-[1000px] shrink-0"}>
                 <p className={`hin kicker ${photo ? "text-orange" : "text-orange-d"}`} style={{ ["--i" as string]: 0 }}>{s.kicker}</p>
                 <div className="mt-3"><Title lines={s.title} fx={s.fx} main={i === 0} light={photo} /></div>
                 <div className={`flex flex-col gap-5 ${photo ? "" : "lg:flex-row lg:items-end lg:gap-10"}`}>
-                  <p className={`hin mt-4 max-w-[48ch] text-[17px] leading-[1.55] md:text-[18px] ${photo ? "text-paper/90" : "text-grey"}`} style={{ ["--i" as string]: 2 }}>{s.body}</p>
+                  <p className={`hin mt-4 max-w-[48ch] ${photo ? "" : "lg:max-w-[60ch]"} text-[17px] leading-[1.55] md:text-[18px] ${photo ? "text-paper/90" : "text-grey"}`} style={{ ["--i" as string]: 2 }}>{s.body}</p>
                   <div className="hin hero-ctas flex shrink-0 flex-wrap gap-3" style={{ ["--i" as string]: 3 }}>{s.ctas}</div>
                 </div>
               </div>
+              {!photo && <div className="relative mb-[64px] mt-3 min-h-[150px] flex-1 md:mb-[70px]">{(on || i === 0) && <Tape />}</div>}
             </div>
           </div>
         );
