@@ -12,11 +12,11 @@ import { AREAS, FACTS, SERVICES } from "@/lib/facts";
  */
 let PX_PER_FT = 112; // set per screen so the whole run (about 10 ft) fits; 12 inch ticks per foot
 const FLAGS = [
-  { ft: 0.9, big: `${FACTS.years}+`, small: "years building" },
+  { ft: 0.9, big: `${FACTS.years}+ yrs`, small: "building" },
   { ft: 2.8, big: "KB2", small: "licensed contractor" },
   { ft: 4.7, big: `$${FACTS.kb2}M`, small: "build-outs covered" },
-  { ft: 6.6, big: String(AREAS.length), small: "cities served" },
-  { ft: 8.4, big: String(SERVICES.length), small: "trades, one contract" },
+  { ft: 6.6, big: `${AREAS.length} cities`, small: "across Arizona" },
+  { ft: 8.4, big: `${SERVICES.length} trades`, small: "one contract" },
 ];
 
 const fmt = (px: number) => {
